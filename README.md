@@ -1,6 +1,6 @@
 # Prototype Trig Optimisation
 - Power: 230.816 µW
-- Timing: -0.82ns
+- Timing: -0.84ns
 - Usage: 62.3%
 <img width="1712" height="1366" alt="image" src="https://github.com/user-attachments/assets/91c599cb-9b6f-40db-8bf1-94cb50460894" />
 
