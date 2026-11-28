@@ -2,6 +2,7 @@
 - WNS: -0.8ns
 - use: 79.4%
 - power: 226.527 µW
+<img width="1856" height="1398" alt="image" src="https://github.com/user-attachments/assets/c5617b4e-2318-4795-8d00-6e0311bd1a10" />
 
 # metrics.json
 {
