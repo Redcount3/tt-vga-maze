@@ -137,7 +137,7 @@ module tt_um_redcount3_vga_maze (
                     4'd10:   row_bits = 20'b10000000000000000001;
                     4'd11:   row_bits = 20'b10000000000000000001;
                     4'd12:   row_bits = 20'b10000000000000000001;
-                    4'd13:   row_bits = 20'b11000000000000000011;
+                    4'd13:   row_bits = 20'b10000000000000000001;
                     4'd14:   row_bits = 20'b11111111111111111111;
                     default: row_bits = 20'b11111111111111111111;
                 endcase
@@ -313,24 +313,24 @@ module tt_um_redcount3_vga_maze (
     wire rx_cs_n, rx_sclk, rx_mosi; // These are driven high and low by OTHER board
 
     // Prove multiplayer rendering works by feeding tx data onto rx lines
-    // wire [7:0]  sim_x      = 8'd159 - player_x[9:2];
-    // wire [6:0]  sim_y      = 7'd119 - player_y[8:2];
-    // wire [15:0] sim_packet = {sim_x, sim_y, 1'b1};
+    wire [7:0]  sim_x      = 8'd159 - player_x[9:2];
+    wire [6:0]  sim_y      = 7'd119 - player_y[8:2];
+    wire [15:0] sim_packet = {sim_x, sim_y, 1'b1};
 
-    // spi_tx_16 sim_p2_tx (
-    //     .clk      (clk),
-    //     .rst_n    (rst_n),
-    //     .start    (new_frame),
-    //     .tx_data  (sim_packet),
-    //     .spi_cs_n (rx_cs_n),
-    //     .spi_sclk (rx_sclk),
-    //     .spi_mosi (rx_mosi)
-    // );
+    spi_tx_16 sim_p2_tx (
+        .clk      (clk),
+        .rst_n    (rst_n),
+        .start    (new_frame),
+        .tx_data  (sim_packet),
+        .spi_cs_n (rx_cs_n),
+        .spi_sclk (rx_sclk),
+        .spi_mosi (rx_mosi)
+    );
     
     // REAL HARDWARE RX PINS 
-    assign rx_cs_n = uio_in[3];
-    assign rx_sclk = uio_in[4];
-    assign rx_mosi = uio_in[5];
+    // assign rx_cs_n = uio_in[3];
+    // assign rx_sclk = uio_in[4];
+    // assign rx_mosi = uio_in[5];
 
 
 
@@ -406,6 +406,9 @@ module tt_um_redcount3_vga_maze (
         center_next_x[4:0],
         center_next_y[9],
         center_next_y[4:0],
+        center_curr_x[4:0],
+        center_curr_y[9],
+        center_curr_y[4:0],
         p1_dx[1:0],
         p1_dy[1:0],
         n_dx[1:0],
