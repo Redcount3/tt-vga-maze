@@ -18,7 +18,11 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "hvsync_generator.v"
-    - "maze.v"
+    - "spi_rx_16.v"
+    - "spi_rx_32.v"
+    - "spi_tx_16.v"
+    - "spi_tx_32.v"
+    - "tt_um_vulkos_player.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
