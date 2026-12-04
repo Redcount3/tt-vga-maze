@@ -80,6 +80,7 @@ module tt_um_redcount3_vga_maze (
     reg [9:0] player_x; // need 10 bits to store 640 (screen width)
     reg [9:0] player_y;
 
+    // 256 possible angles
     reg [7:0] player_angle; // 256 possible angles
     // NOTE: top 2 bits give us the quadrant 
     // the lower 6 bits [5:0] are used for sine wave indexing
@@ -160,7 +161,7 @@ module tt_um_redcount3_vga_maze (
     Moving to a quater wave lookup was not an original idea:
     https://projectf.io/posts/fpga-sine-table/
     https://zipcpu.com/dsp/2017/08/26/quarterwave.html
-    and Gemini 
+    and Gemini to hardcode the values. 
     */
     function signed [3:0] sin_step_quarter;
         input [4:0] i; // 0 to 16
@@ -197,7 +198,7 @@ module tt_um_redcount3_vga_maze (
         begin
             idx = {1'b0, input_angle[3:0]}; // pad bottom bits so we have room to do maths (do 16 minus idx)
             case (input_angle[5:4]) // top two bits select the quadrant
-                2'd0:    sine_step =  sin_step_quarter(idx); // positive rising (0-90)
+                2'd0:    sine_step =  sin_step_quarter(idx);         // positive rising (0-90)
                 2'd1:    sine_step =  sin_step_quarter(5'd16 - idx); // positive falling (90-180)
                 2'd2:    sine_step = -sin_step_quarter(idx); // negative falling (180-270)
                 default: sine_step = -sin_step_quarter(5'd16 - idx); // negative rising (270-360)
@@ -234,8 +235,16 @@ module tt_um_redcount3_vga_maze (
     so if we drop the last 4 bits of an x or y position (dividing by 32) we get the grid index for free!
     note, top bit of y position is never used as explained elsewhere (only 480 pix tall - 15 rows)
     */
-    wire hit_x = is_wall_tile(current_maze, center_next_x[9:5], center_curr_y[8:5]);
-    wire hit_y = is_wall_tile(current_maze, center_curr_x[9:5],   center_next_y[8:5]);
+
+    wire hit_x = is_wall_tile(
+        current_maze,
+        center_next_x[9:5],
+        center_curr_y[8:5]);
+
+    wire hit_y = is_wall_tile(
+        current_maze,
+        center_curr_x[9:5],
+        center_next_y[8:5]);
 
     // Nose marker ahead of the player - same bit extention to avoid warning
     wire [9:0] step_x_ext = {{6{step_x[3]}}, step_x};
@@ -406,9 +415,6 @@ module tt_um_redcount3_vga_maze (
         center_next_x[4:0],
         center_next_y[9],
         center_next_y[4:0],
-        center_curr_x[4:0],
-        center_curr_y[9],
-        center_curr_y[4:0],
         p1_dx[1:0],
         p1_dy[1:0],
         n_dx[1:0],
